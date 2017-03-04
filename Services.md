@@ -29,3 +29,18 @@ The **release** and **issues** events can be handled with `$hook->output` as nor
 ## Currently supported listeners
 Right now these events can be listened to:
 - create, delete, fork, gollum, issue_comment, issues, push, commit_comment, label, member, membership, milestone, organization, org_block, page_build, project, project_card, project_column, public, pull_request, pull_request_review, pull_request_review_comment, release, repository, team, team_add, watch.
+
+# GitLab service
+The GitLab service works in the same fashion as the GitHub service, only there are fewer events to choose from and they have a different name pattern. Start by declaring the hook and an optional secret:
+```php
+$hook = Hook::service("GitLab", $secret);
+```
+Now it's just a matter of setting the listeners once again:
+```php
+$hook->listen(['Push Hook', 'Merge Request Hook']);
+```
+You can now provide callback functions as usual.
+
+## Currently supported listeners
+All current GitLab hooks are supported, including:
+- Push Hook, Tag Push Hook, Issue Hook , Note Hook, Merge Request Hook, Wiki Page Hook, Pipeline Hook, Build Hook.
