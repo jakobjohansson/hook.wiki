@@ -8,6 +8,18 @@ function __autoload($class) {
     require_once($class);
 }
 ```
+You can also use [Composer](https://getcomposer.org)'s autoload feature, where you would create a `composer.json` file in the root containing:
+```json
+{
+    "autoload": {
+        "classmap": [
+            "./"
+        ]
+    }
+}
+```
+You would then have to `require 'vendor/autoload.php'` in your index file and run `composer dumpautoload` in the command line.
+
 ## Declaring the hook
 Now you need to initiate the object, `$hook = new Hook();`, or if you are using it for a more narrowed down purpose like GitHub, `$hook = Hook::GitHub($secret)`.
 If you use a secret, or authorization key, you can provide this in the `$secret` holder, and the hook will authorize automatically for you.
